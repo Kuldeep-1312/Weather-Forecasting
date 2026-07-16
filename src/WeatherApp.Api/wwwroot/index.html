@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Skyline &mdash; Global Weather Station</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div class="scanline"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">◒</span>
+      <div class="brand-text">
+        <span class="brand-name">SKYLINE</span>
+        <span class="brand-sub">GLOBAL WEATHER STATION</span>
+      </div>
+    </div>
+    <div class="clock" id="utcClock">--:--:-- UTC</div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">LIVE ATMOSPHERIC DATA &middot; POWERED BY OPEN&#8209;METEO</p>
+      <h1>Every sky on Earth,<br/>read in real time.</h1>
+      <p class="hero-copy">Search any city, or scan the station board below for live conditions
+        pulled straight from open meteorological data across every continent.</p>
+
+      <form id="searchForm" class="search-bar" autocomplete="off">
+        <input id="searchInput" type="text" placeholder="Search a city&mdash; e.g. Nerul, Mumbai, Tokyo&hellip;" />
+        <button type="submit">
+          <span>Get Reading</span>
+        </button>
+      </form>
+      <div id="searchResult" class="search-result"></div>
+    </div>
+  </section>
+
+  <section class="board-section">
+    <div class="board-header">
+      <h2>Station Board</h2>
+      <p class="board-sub">Live readings across <span id="cityCount">--</span> stations, all seven continents.</p>
+      <div class="filter-row" id="continentFilters">
+        <button class="filter-chip active" data-continent="all">All</button>
+        <button class="filter-chip" data-continent="North America">N. America</button>
+        <button class="filter-chip" data-continent="South America">S. America</button>
+        <button class="filter-chip" data-continent="Europe">Europe</button>
+        <button class="filter-chip" data-continent="Africa">Africa</button>
+        <button class="filter-chip" data-continent="Asia">Asia</button>
+        <button class="filter-chip" data-continent="Oceania">Oceania</button>
+        <button class="filter-chip" data-continent="Antarctica">Antarctica</button>
+      </div>
+    </div>
+
+    <div id="loadingState" class="loading-state">
+      <div class="spinner"></div>
+      <span>Pulling live readings from stations worldwide&hellip;</span>
+    </div>
+
+    <div id="cityGrid" class="city-grid"></div>
+  </section>
+
+  <footer class="footer">
+    <p>Skyline Weather &middot; built with ASP.NET Core &amp; Open&#8209;Meteo &middot; data refreshes on load</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
